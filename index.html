@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1126">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Pecahan Visual – Media Belajar Matematika</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1126;--card:#181C38;--ink:#F2F4FF;--mute:#9AA3C7;--line:#2A2F57;--a1:#8B6CFF;--a2:#FF6B6B;--lime:#C6F24E;--onlime:#0E1126;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F1F2FA;--card:#fff;--ink:#151933;--mute:#5A6288;--line:#D9DCEE;--a1:#6A4BFF;--a2:#E8504F}}
+:root[data-theme="light"]{--bg:#F1F2FA;--card:#fff;--ink:#151933;--mute:#5A6288;--line:#D9DCEE;--a1:#6A4BFF;--a2:#E8504F}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55;font-size:16px;
+ background-image:radial-gradient(600px 300px at 90% -5%,rgba(139,108,255,.25),transparent),radial-gradient(500px 260px at -5% 8%,rgba(255,107,107,.16),transparent);background-repeat:no-repeat}
+h1,h2{font-family:'Sora',system-ui,sans-serif;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:26px 18px 60px}
+.tag{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--onlime);background:var(--lime);padding:3px 12px;border-radius:99px}
+h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.1;margin:12px 0 8px;font-weight:800}
+.sub{color:var(--mute);max-width:52ch;margin:0 0 22px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;position:sticky;top:8px;z-index:3}
+.tabs button{border:0;background:none;border-radius:11px;padding:11px 4px;font-weight:700;color:var(--mute)}
+.tabs button.on{background:var(--a1);color:#fff}
+.view{display:none;margin-top:18px}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.card h2{font-size:1.25rem;margin-bottom:12px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font-family:'Sora';font-weight:800;line-height:1.1;vertical-align:middle}
+.fr i{font-style:normal;padding:0 8px}.fr i:first-child{border-bottom:3px solid currentColor;padding-bottom:3px}.fr i:last-child{padding-top:3px}
+.big .fr{font-size:3.4rem}
+.bar{display:flex;gap:3px;height:46px}
+.bar i{flex:1;border-radius:6px;background:var(--line);transition:background .25s}
+.bar i.on{background:var(--a1)}.bar i.on2{background:var(--a2)}
+.mini .bar{height:22px;gap:2px}.mini{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:12px;margin-top:10px;font-weight:700;color:var(--mute)}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.pie{width:100%;max-width:240px;margin:0 auto;display:block}
+.ctl{margin-top:14px}.ctl label{display:flex;justify-content:space-between;font-weight:700}
+.ctl output{font-family:'Sora';color:var(--lime)}
+:root[data-theme="light"] .ctl output{color:var(--a1)}
+input[type=range]{width:100%;height:32px;accent-color:var(--a1)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-weight:700}
+.stat{display:flex;gap:10px;margin-bottom:14px}
+.stat div{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:.85rem;color:var(--mute)}
+.stat b{display:block;font-family:'Sora';font-size:1.5rem;color:var(--ink)}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;text-align:center}
+.duel .big .fr{font-size:3rem}
+.vs{font-weight:800;color:var(--mute)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.pick button{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 0;font-family:'Sora';font-size:1.8rem;font-weight:800}
+.pick button:hover:not(:disabled){border-color:var(--lime)}
+.pick button.ok{background:rgba(198,242,78,.18);border-color:var(--lime)}
+.pick button.no{background:rgba(255,107,107,.18);border-color:var(--a2)}
+.btn{background:var(--lime);color:var(--onlime);border:0;border-radius:12px;padding:12px 22px;font-weight:800}
+.fb{min-height:3.2em;font-weight:500}
+.pair{display:grid;gap:6px;margin-top:12px}
+.steps{padding-left:1.2rem;margin:10px 0 0}.steps li{margin-bottom:8px}
+.stack{position:relative;height:46px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:12px}
+.stack span{position:absolute;top:0;bottom:0}
+.stack u{position:absolute;top:0;bottom:0;width:1px;background:var(--bg);opacity:.7}
+.stack em{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--ink)}
+.res{font-family:'Sora';font-weight:800;font-size:1.3rem}
+@media(max-width:560px){.top{grid-template-columns:1fr}.big .fr{font-size:2.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--bg:#0B0E22;--card:#161A38;--line:#2B3160}
+body{background-image:radial-gradient(700px 360px at 95% -8%,rgba(139,108,255,.32),transparent),radial-gradient(520px 300px at -8% 12%,rgba(255,107,107,.2),transparent),radial-gradient(500px 300px at 50% 105%,rgba(76,201,240,.14),transparent)}
+.hero{position:relative}
+.hero-pie{position:absolute;right:-80px;top:-50px;width:240px;height:240px;border-radius:50%;opacity:.55;z-index:0;pointer-events:none;animation:spin 1.8s cubic-bezier(.2,.8,.2,1) both}
+.hero>*:not(.hero-pie){position:relative;z-index:1}
+@keyframes spin{from{transform:rotate(-140deg) scale(.4);opacity:0}}
+h1{background:linear-gradient(90deg,#8B6CFF,#FF6B6B 55%,#FFB84D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{box-shadow:0 14px 34px rgba(0,0,0,.22);border-radius:24px}
+.xp{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 16px;margin-bottom:14px}
+.xp small{display:block;color:var(--mute);font-size:.75rem;font-weight:700}.xp b{font-family:'Sora';font-size:1.15rem}
+.xpbar{flex:1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--lime),#4CC9F0);transition:width .5s}
+.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{font-size:.88rem;padding:11px 2px}
+.tabs button.on{background:linear-gradient(135deg,var(--a1),#B06CFF);box-shadow:0 6px 16px rgba(139,108,255,.45)}
+.wedge{cursor:pointer;transition:filter .15s}.wedge:hover{filter:brightness(1.25)}
+.hint{color:var(--mute);font-size:.88rem;text-align:center;margin:6px 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.opts button{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px 0;font-size:1.5rem;transition:transform .15s,border-color .15s}
+.opts button:hover:not(:disabled){border-color:var(--lime);transform:translateY(-2px)}
+.opts button.ok{background:rgba(198,242,78,.18);border-color:var(--lime)}
+.opts button.no{background:rgba(255,107,107,.18);border-color:var(--a2)}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));background:var(--lime);color:var(--onlime);font-weight:800;padding:10px 22px;border-radius:99px;z-index:9;animation:up 1.4s ease both;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@keyframes up{0%{opacity:0;transform:translate(-50%,18px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-12px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><div class="hero-pie" id="hp" aria-hidden="true"></div>
+    <span class="tag">Media belajar matematika</span>
+    <h1>Pecahan Visual</h1>
+    <p class="sub">Pecahan bukan sekadar angka. Ketuk, tebak, bandingkan, dan kumpulkan XP sambil belajar.</p></div>
+  <div class="xp"><div><small id="xpn">Level 1</small><b id="xpv">0 XP</b></div><div class="xpbar"><i id="xpb"></i></div></div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-t="lihat">Lihat</button><button data-t="tebak">Tebak</button><button data-t="banding">Bandingkan</button><button data-t="tambah">Jumlahkan</button>
+  </div>
+
+  <!-- LIHAT -->
+  <section class="view on" id="v-lihat">
+    <div class="card">
+      <div class="top">
+        <div class="big" style="text-align:center"><span id="lfr"></span><div class="chips" style="justify-content:center" id="lchips"></div></div>
+        <div><svg class="pie" id="pie" viewBox="-110 -110 220 220" role="img" aria-label="Diagram lingkaran pecahan"></svg><p class="hint">Ketuk potongan lingkaran untuk mengarsirnya</p></div>
+      </div>
+      <div class="bar" id="lbar" style="margin-top:20px"></div>
+      <div class="ctl"><label for="ln">Pembilang (bagian yang diarsir)<output id="lno"></output></label><input id="ln" type="range" min="0" max="8" value="3"></div>
+      <div class="ctl"><label for="ld">Penyebut (jumlah bagian sama besar)<output id="ldo"></output></label><input id="ld" type="range" min="2" max="12" value="8"></div>
+    </div>
+    <div class="card"><h2>Pecahan senilai</h2><div id="leq"></div></div>
+  </section>
+
+  <!-- TEBAK -->
+  <section class="view" id="v-tebak">
+    <div class="card">
+      <h2>Berapa pecahan yang diarsir?</h2>
+      <svg class="pie" id="tpie" viewBox="-110 -110 220 220" role="img" aria-label="Lingkaran dengan bagian yang diarsir"></svg>
+      <div class="opts" id="topts"></div>
+      <div class="fb" id="tfb" aria-live="polite"></div>
+      <p style="margin:12px 0 0"><button class="btn" id="tnext" hidden>Soal berikutnya</button></p>
+    </div>
+  </section>
+
+  <!-- BANDINGKAN -->
+  <section class="view" id="v-banding">
+    <div class="card">
+      <div class="stat"><div>Beruntun<b id="cs">0</b></div><div>Rekor<b id="cb">0</b></div><div>Benar<b id="cr">0</b></div></div>
+      <div class="duel"><div class="big" id="cA"></div><div class="vs">vs</div><div class="big" id="cB"></div></div>
+      <div class="pick" id="pick"><button data-s="-1" aria-label="lebih kecil">&lt;</button><button data-s="0" aria-label="sama dengan">=</button><button data-s="1" aria-label="lebih besar">&gt;</button></div>
+      <div class="fb" id="cfb" aria-live="polite">Pecahan pertama dibanding pecahan kedua. Pilih tanda yang tepat.</div>
+      <div class="pair" id="cbars"></div>
+      <p style="margin:14px 0 0"><button class="btn" id="cnext" hidden>Soal berikutnya</button></p>
+    </div>
+  </section>
+
+  <!-- JUMLAHKAN -->
+  <section class="view" id="v-tambah">
+    <div class="card">
+      <div class="duel"><div class="big" id="tA"></div><div class="vs" style="font-size:2rem">+</div><div class="big" id="tB"></div></div>
+      <div class="ctl"><label for="n1">Pembilang pertama<output id="n1o"></output></label><input id="n1" type="range" min="1" max="4" value="1"></div>
+      <div class="ctl"><label for="d1">Penyebut pertama<output id="d1o"></output></label><input id="d1" type="range" min="2" max="8" value="4"></div>
+      <div class="ctl"><label for="n2">Pembilang kedua<output id="n2o"></output></label><input id="n2" type="range" min="1" max="2" value="1"></div>
+      <div class="ctl"><label for="d2">Penyebut kedua<output id="d2o"></output></label><input id="d2" type="range" min="2" max="8" value="6"></div>
+    </div>
+    <div class="card"><h2>Langkah penyelesaian</h2>
+      <div class="stack" id="stack" role="img" aria-label="Gabungan dua pecahan pada skala 0 sampai 2"></div>
+      <ol class="steps" id="steps"></ol>
+      <p class="res" id="tres"></p></div>
+  </section>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const gcd = (a, b) => b ? gcd(b, a % b) : a, lcm = (a, b) => a / gcd(a, b) * b;
+const fr = (n, d) => `<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const dec = v => (Math.round(v * 1000) / 1000).toString().replace('.', ',');
+const P = ['#8B6CFF','#FF6B6B','#C6F24E','#4CC9F0','#FFB84D','#FF7AD9','#5CE1A9','#FFD93D'];
+const segs = (d, n, cls = 'on') => Array.from({length: d}, (_, i) => cls === 'pal' ? (i < n ? `<i class="on" style="background:${P[i % 8]}"></i>` : '<i></i>') : `<i class="${i < n ? cls : ''}"></i>`).join('');
+function pieHTML(d, n, click){
+  let w = '';
+  for (let i = 0; i < d; i++) {
+    const a1 = (-90 + i * 360 / d) * Math.PI / 180, a2 = (-90 + (i + 1) * 360 / d) * Math.PI / 180;
+    w += `<path class="${click ? 'wedge' : ''}" d="M0 0L${(100*Math.cos(a1)).toFixed(2)} ${(100*Math.sin(a1)).toFixed(2)}A100 100 0 0 1 ${(100*Math.cos(a2)).toFixed(2)} ${(100*Math.sin(a2)).toFixed(2)}Z" fill="${i < n ? P[i % 8] : 'var(--line)'}" stroke="var(--card)" stroke-width="3"/>`;
+  }
+  return w;
+}
+const rnd = n => Math.floor(Math.random() * n);
+
+/* tab */
+$$('.tabs button').forEach(b => b.onclick = () => {
+  $$('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + b.dataset.t));
+});
+
+/* ---- Lihat ---- */
+const ln = $('#ln'), ld = $('#ld');
+function lihat(){
+  const d = +ld.value; ln.max = d; if (+ln.value > d) ln.value = d;
+  const n = +ln.value, g = gcd(n, d) || 1;
+  $('#lno').textContent = n; $('#ldo').textContent = d;
+  $('#lfr').innerHTML = fr(n, d);
+  $('#lchips').innerHTML = `<span class="chip">${dec(n / d)}</span><span class="chip">${dec(n / d * 100)}%</span>`;
+  $('#lbar').innerHTML = segs(d, n, 'pal');
+  $('#pie').innerHTML = pieHTML(d, n, true);
+  $$('#pie .wedge').forEach((p, i) => p.onclick = () => { ln.value = +ln.value === i + 1 ? i : i + 1; lihat(); });
+  let e = '';
+  for (let k = 2; k <= 4; k++) if (d * k <= 24) e += `<div class="mini"><span>${n*k}/${d*k}</span><div class="bar">${segs(d * k, n * k, 'pal')}</div></div>`;
+  if (n > 0 && g > 1) e += `<p style="margin:14px 0 0">Bentuk paling sederhana: <b>${n/g}/${d/g}</b></p>`;
+  else e += `<p style="margin:14px 0 0;color:var(--mute)">${n === 0 ? 'Nol bagian berarti nilainya 0.' : 'Pecahan ini sudah paling sederhana.'}</p>`;
+  $('#leq').innerHTML = e;
+}
+ln.oninput = ld.oninput = lihat; lihat();
+
+/* ---- Bandingkan ---- */
+let C = {s:0, best:0, ok:0, q:null, lock:false};
+try { C.best = +localStorage.getItem('pecahanBest') || 0; } catch(e){}
+function cNew(){
+  const b = 2 + rnd(9), a = 1 + rnd(b - 1); let c, d;
+  const k = [2, 3][rnd(2)];
+  if (Math.random() < .25 && b * k <= 12) { c = a * k; d = b * k; }
+  else { d = 2 + rnd(9); c = 1 + rnd(d - 1); }
+  C.q = {a, b, c, d}; C.lock = false;
+  $('#cA').innerHTML = fr(a, b); $('#cB').innerHTML = fr(c, d);
+  $('#cfb').textContent = 'Pecahan pertama dibanding pecahan kedua. Pilih tanda yang tepat.';
+  $('#cbars').innerHTML = ''; $('#cnext').hidden = true;
+  $$('#pick button').forEach(x => { x.disabled = false; x.className = ''; });
+  cStat();
+}
+function cStat(){ $('#cs').textContent = C.s; $('#cb').textContent = C.best; $('#cr').textContent = C.ok; }
+$$('#pick button').forEach(btn => btn.onclick = () => {
+  if (C.lock) return; C.lock = true;
+  const {a, b, c, d} = C.q, ans = Math.sign(a * d - c * b), pick = +btn.dataset.s;
+  $$('#pick button').forEach(x => { x.disabled = true; if (+x.dataset.s === ans) x.classList.add('ok'); });
+  const why = `${a} × ${d} = ${a*d} dan ${c} × ${b} = ${c*b}. ` + (ans === 0 ? 'Hasilnya sama, jadi kedua pecahan senilai.' : ans < 0 ? 'Pecahan pertama lebih kecil.' : 'Pecahan pertama lebih besar.');
+  if (pick === ans) { C.s++; C.ok++; gain(10 + Math.min(C.s, 5) * 2); if (C.s > C.best) { C.best = C.s; try { localStorage.setItem('pecahanBest', C.best); } catch(e){} } $('#cfb').textContent = 'Tepat! ' + why; }
+  else { C.s = 0; btn.classList.add('no'); $('#cfb').textContent = 'Belum tepat. ' + why; }
+  $('#cbars').innerHTML = `<div class="bar">${segs(b, a)}</div><div class="bar">${segs(d, c, 'on2')}</div>`;
+  $('#cnext').hidden = false; cStat();
+});
+$('#cnext').onclick = cNew; cNew();
+
+/* ---- Jumlahkan ---- */
+const ids = ['n1', 'd1', 'n2', 'd2'].map(i => $('#' + i));
+function tambah(){
+  const [n1, d1, n2, d2] = ids.map(x => x);
+  n1.max = d1.value; if (+n1.value > +d1.value) n1.value = d1.value;
+  n2.max = d2.value; if (+n2.value > +d2.value) n2.value = d2.value;
+  const A = +n1.value, B = +d1.value, Cc = +n2.value, D = +d2.value;
+  ['n1', 'd1', 'n2', 'd2'].forEach(i => $('#' + i + 'o').textContent = $('#' + i).value);
+  $('#tA').innerHTML = fr(A, B); $('#tB').innerHTML = fr(Cc, D);
+  const L = lcm(B, D), x = A * L / B, y = Cc * L / D, s = x + y, g = gcd(s, L), sn = s / g, sd = L / g;
+  let ticks = ''; if (2 * L <= 48) for (let i = 1; i < 2 * L; i++) ticks += `<u style="left:${i / (2 * L) * 100}%"></u>`;
+  $('#stack').innerHTML = `<span style="left:0;width:${A / B / 2 * 100}%;background:var(--a1)"></span><span style="left:${A / B / 2 * 100}%;width:${Cc / D / 2 * 100}%;background:var(--a2)"></span>${ticks}<em></em>`;
+  let st = B === D ? `<li>Penyebut sudah sama (${B}), jadi cukup jumlahkan pembilangnya.</li>`
+    : `<li>Penyebut berbeda. KPK dari ${B} dan ${D} adalah <b>${L}</b>.</li><li>${A}/${B} = ${x}/${L} dan ${Cc}/${D} = ${y}/${L}.</li>`;
+  st += `<li>Jumlahkan pembilang: ${x} + ${y} = ${s}, sehingga hasilnya ${s}/${L}.</li>`;
+  if (g > 1) st += `<li>Sederhanakan dengan membagi ${g}: ${sn}/${sd}.</li>`;
+  if (sn > sd) st += `<li>Bentuk campuran: ${Math.floor(sn / sd)} ${sn % sd ? (sn % sd) + '/' + sd : ''}.</li>`;
+  else if (sn === sd) st += '<li>Hasilnya tepat 1 bagian utuh.</li>';
+  $('#steps').innerHTML = st;
+  $('#tres').innerHTML = `${A}/${B} + ${Cc}/${D} = ${sn}/${sd}`;
+}
+ids.forEach(i => i.oninput = tambah); tambah();
+
+/* ---- XP & level ---- */
+const LV = [0, 40, 100, 200, 350], LN = ['Pemula', 'Penjelajah', 'Ahli Pecahan', 'Master', 'Legenda'];
+let XP = 0; try { XP = +localStorage.getItem('pecahanXP') || 0; } catch(e){}
+const lvOf = x => { let i = 0; while (i < LV.length - 1 && x >= LV[i + 1]) i++; return i; };
+function xpPaint(){
+  const i = lvOf(XP);
+  $('#xpn').textContent = 'Level ' + (i + 1) + ' · ' + LN[i]; $('#xpv').textContent = XP + ' XP';
+  $('#xpb').style.width = (i === LV.length - 1 ? 100 : (XP - LV[i]) / (LV[i + 1] - LV[i]) * 100) + '%';
+}
+function toast(t){ const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 1400); }
+function gain(n){
+  const b = lvOf(XP); XP += n; try { localStorage.setItem('pecahanXP', XP); } catch(e){}
+  xpPaint(); toast(lvOf(XP) > b ? 'Naik level: ' + LN[lvOf(XP)] + '!' : '+' + n + ' XP');
+}
+
+/* ---- Tebak ---- */
+let T = {s:0, lock:false};
+function tNew(){
+  const d = 2 + rnd(9), n = 1 + rnd(d - 1), key = (a, b) => a + '/' + b;
+  T.lock = false; $('#tpie').innerHTML = pieHTML(d, n, false);
+  const opts = [[n, d]], seen = new Set([key(n, d)]);
+  [[d - n, d], [n, d + 1], [n + 1, d], [n, d - 1], [n + 1, d + 1]]
+    .filter(([a, b]) => a >= 1 && b >= 2 && a < b && a * d !== n * b).sort(() => Math.random() - .5)
+    .forEach(c => { if (opts.length < 4 && !seen.has(key(...c))) { seen.add(key(...c)); opts.push(c); } });
+  while (opts.length < 4) { const b = 2 + rnd(10), a = 1 + rnd(b - 1); if (a * d !== n * b && !seen.has(key(a, b))) { seen.add(key(a, b)); opts.push([a, b]); } }
+  opts.sort(() => Math.random() - .5);
+  $('#topts').innerHTML = opts.map(([a, b]) => `<button data-k="${a * d === n * b ? 1 : 0}">${fr(a, b)}</button>`).join('');
+  $('#tfb').textContent = ''; $('#tnext').hidden = true;
+  $$('#topts button').forEach(btn => btn.onclick = () => {
+    if (T.lock) return; T.lock = true;
+    $$('#topts button').forEach(x => { x.disabled = true; if (x.dataset.k === '1') x.classList.add('ok'); });
+    if (btn.dataset.k === '1') { T.s++; gain(10 + Math.min(T.s, 5) * 2); $('#tfb').textContent = `Tepat! ${n} dari ${d} bagian diarsir, jadi pecahannya ${n}/${d}.`; }
+    else { T.s = 0; btn.classList.add('no'); $('#tfb').textContent = `Belum tepat. Ada ${n} bagian diarsir dari ${d} bagian sama besar, yaitu ${n}/${d}.`; }
+    $('#tnext').hidden = false;
+  });
+}
+$('#tnext').onclick = tNew; tNew(); xpPaint();
+$('#hp').style.background = 'conic-gradient(' + P.map((c, i) => `${c} ${i*45}deg ${i*45+41}deg,transparent ${i*45+41}deg ${(i+1)*45}deg`).join(',') + ')';
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

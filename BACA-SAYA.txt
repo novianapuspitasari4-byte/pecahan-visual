@@ -1,0 +1,28 @@
+PECAHAN VISUAL - aplikasi (PWA)
+
+CARA MEMASANG DI LAPTOP (Windows) DENGAN XAMPP
+1. Ekstrak zip ini. Salin seluruh folder "pecahan-visual-app"
+   ke C:\xampp\htdocs\
+2. Buka XAMPP Control Panel, klik Start pada Apache.
+3. Buka Chrome atau Edge, ketik alamat:
+     http://localhost/pecahan-visual-app/
+4. Tunggu beberapa detik, lalu klik ikon pasang di ujung kanan
+   bilah alamat (monitor dengan panah), atau menu titik tiga >
+   "Instal Pecahan Visual" / "Aplikasi > Instal situs ini sebagai aplikasi".
+5. Aplikasi muncul di Start menu dan desktop dengan ikon sendiri.
+   Setelah terpasang, Apache boleh dimatikan; aplikasi tetap jalan.
+
+ALTERNATIF TANPA XAMPP
+Di VS Code pasang ekstensi "Live Server", buka folder ini,
+klik kanan index.html > Open with Live Server, lalu pasang seperti langkah 4.
+
+CATATAN
+- Buka halaman sekali saat ada internet agar font ikut tersimpan.
+- Jika index.html diedit, ubah 'pecahan-v3' di sw.js menjadi 'pecahan-v4'
+  (dan seterusnya) agar versi baru terpasang.
+- Pemasangan di HP butuh alamat https (hosting). Lewat Wi-Fi lokal
+  (http://192.168...) HP hanya bisa membuat pintasan, bukan aplikasi penuh.
+
+JIKA SEBELUMNYA SUDAH TERPASANG
+Timpa isi folder di htdocs dengan versi ini, lalu buka dan tutup
+aplikasinya dua kali agar versi baru termuat.
